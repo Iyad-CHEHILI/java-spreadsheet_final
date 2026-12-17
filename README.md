@@ -29,14 +29,12 @@ The application provides a console interface to create and manage spreadsheets, 
 - Formula parsing using the Shunting Yard algorithm.
 
 ### 4. Spreadsheet Functions
-The application supports the following functions:
-
 - SUM
 - AVERAGE
 - MIN
 - MAX
 
-### 5. Ranges and Advanced Functionality
+### 5. Advanced Functionality
 - Cell ranges such as A1:A5 and A1:B3.
 - Multiple function arguments.
 - Nested functions.
@@ -51,7 +49,7 @@ The application supports the following functions:
 - Java
 - IntelliJ IDEA
 - JUnit 5
-- GitHub
+- Git and GitHub
 
 ## Project Structure
 
@@ -59,12 +57,93 @@ The application supports the following functions:
 src/
 └── main/
     ├── expression/
+    │   ├── BinaryExpression.java
+    │   ├── CellReferenceExpression.java
+    │   ├── EvaluationContext.java
+    │   ├── Expression.java
+    │   ├── ExpressionDemo.java
+    │   ├── FormulaParser.java
+    │   ├── FunctionExpression.java
+    │   ├── NumberExpression.java
+    │   ├── Operation.java
+    │   └── RangeExpression.java
     ├── model/
+    │   ├── Cell.java
+    │   ├── CellAddress.java
+    │   ├── CellContent.java
+    │   ├── FormulaContent.java
+    │   ├── NumericContent.java
+    │   ├── Spreadsheet.java
+    │   └── TextContent.java
     ├── persistence/
+    │   └── S2VStorage.java
     ├── ui/
+    │   └── ConsoleUI.java
     └── Main.java
 
 test/
 └── main/
     ├── expression/
     └── model/
+```
+
+## How to Run
+
+1. Clone or download the repository.
+2. Open the project in IntelliJ IDEA.
+3. Configure the JUnit 5 library.
+4. Open Main.java.
+5. Run the main() method.
+6. Use the console menu to interact with the spreadsheet.
+
+## Console Menu
+
+```text
+========== SPREADSHEET ==========
+1. Create new spreadsheet
+2. Set cell content
+3. View cell content
+4. Load spreadsheet
+5. Save spreadsheet
+6. Display spreadsheet table
+0. Exit
+=================================
+```
+
+## Example Formulas
+
+```text
+=A1+B1*2
+=SUM(A1:A5)
+=AVERAGE(A1:A5)
+=MIN(A1:A5)
+=MAX(A1:A5)
+=SUM(A1:A3,10,B1)
+```
+
+## Testing
+
+The project includes JUnit 5 tests covering:
+
+- Expression trees and arithmetic operations.
+- Formula parsing.
+- Operator precedence and parentheses.
+- Cell references.
+- Spreadsheet operations.
+- Spreadsheet functions and ranges.
+- Nested functions.
+- Circular-reference detection.
+- Formula dependencies and recalculation.
+- Invalid formulas and error handling.
+
+### Test Results
+
+46 tests passed, 0 failures.
+
+## Author
+
+Iyad Chehili
+
+## Course
+
+Software Architecture
